@@ -1,0 +1,53 @@
+class Solution {
+    
+    // Count elements <= target in a row using binary search
+    public int countSmallerEqual(int[] row, int target) {
+        int low = 0, high = row.length - 1;
+        
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            
+            if (row[mid] <= target) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+        
+        return low; // number of elements <= target
+    }
+    
+    public int findMedian(int[][] arr) {
+        int n = arr.length;
+        int m = arr[0].length;
+        
+        int low = Integer.MAX_VALUE;
+        int high = Integer.MIN_VALUE;
+        
+        // Find min and max in matrix
+        for (int i = 0; i < n; i++) {
+            low = Math.min(low, arr[i][0]);
+            high = Math.max(high, arr[i][m - 1]);
+        }
+        
+        int req = (n * m) / 2;
+        
+        // Binary search on value range
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            
+            int count = 0;
+            for (int i = 0; i < n; i++) {
+                count += countSmallerEqual(arr[i], mid);
+            }
+            
+            if (count <= req) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+        
+        return low;
+    }
+}
